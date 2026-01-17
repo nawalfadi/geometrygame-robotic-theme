@@ -1,0 +1,148 @@
+/* Tech-themed animated background */
+:root{
+    /* default accent color (rgb) and hex for stroke uses */
+    --bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --accent-rgb: 65,105,225;
+    --accent-hex: #4169e1;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg);
+    transition: background 3s ease; /* smooth transitions between gradients */
+    position: relative;
+}
+
+/* Grid lines */
+.grid {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image:
+        linear-gradient(rgba(var(--accent-rgb), 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(45deg);
+    animation: gridMove 20s linear infinite;
+}
+
+/* Floating tech circles */
+.tech-circles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(var(--accent-rgb), 0.35);
+    animation: float 15s infinite linear;
+}
+
+.hexagon {
+    position: absolute;
+    width: 60px;
+    height: 34.64px;
+    background: rgba(var(--accent-rgb), 0.08);
+    position: relative;
+    animation: float 20s infinite linear;
+}
+
+.hexagon:before,
+.hexagon:after {
+    content: "";
+    position: absolute;
+    width: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+}
+
+.hexagon:before {
+    bottom: 100%;
+    border-bottom: 17.32px solid rgba(var(--accent-rgb), 0.08);
+}
+
+.hexagon:after {
+    top: 100%;
+    width: 0;
+    border-top: 17.32px solid rgba(var(--accent-rgb), 0.08);
+}
+
+/* Digital rain effect */
+.digital-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.rain-column {
+    position: absolute;
+    top: -20px;
+    color: rgba(var(--accent-rgb), 0.35);
+    font-family: monospace;
+    font-size: 20px;
+    line-height: 1;
+    animation: rain 10s infinite linear;
+}
+
+/* Animations */
+@keyframes gridMove {
+    from {
+        transform: perspective(500px) rotateX(45deg) translateY(0);
+    }
+    to {
+        transform: perspective(500px) rotateX(45deg) translateY(50px);
+    }
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    to {
+        transform: translate(200px, 200px) rotate(360deg);
+    }
+}
+
+@keyframes rain {
+    from {
+        transform: translateY(-100px);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Pulse glow effect */
+.glow {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.12) 0%, transparent 70%);
+    animation: pulse 4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0.3;
+    }
+}

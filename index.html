@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Geometry Game — Robot Jumper</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="background.css">
+</head>
+<body>
+  <div id="gdgLogo" style="position:fixed;top:10px;left:10px;z-index:1200;text-align:center;">
+    <img src="gdg logo.png" alt="GDG Logo" style="height:48px;width:auto;display:block;margin:0 auto;">
+  <div id="score" style="font-size:2rem;color:#2196f3;font-weight:bold;margin-top:64px;">0</div>
+  </div>
+  <canvas id="game"></canvas>
+  <div id="legendsLogo" style="position:fixed;left:10px;bottom:10px;z-index:1200;">
+    <img src="legends.png" alt="Legends Gaming Logo" style="height:64px;width:auto;">
+  </div>
+  <script src="background.js"></script>
+  <div id="leaderboard" class="leaderboard">
+    <h2>High Scores</h2>
+    <ol id="scores"></ol>
+  </div>
+  <div id="gameOver" class="game-over">
+    <h2>Game Over!</h2>
+    <p>Your Score:</p>
+    <span id="finalScore">0</span>
+    <p id="highScoreMessage"></p>
+    <button id="restartBtn">Play Again</button>
+  </div>
+  <script src="game.js"></script>
+  
+</body>
+ <div style="
+  position:fixed;
+ 
+  bottom:10px;
+  color:#ffffff;
+  font-size:19px;
+  opacity:0.6;
+  pointer-events:none;
+  z-index:1000;
+  user-select:none;
+">
+  Developed by GDG Nawal Fadi
+</div>
+</html>
